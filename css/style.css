@@ -1,0 +1,284 @@
+/* ==========================================================================
+   NEXORA - ANA STİL DOSYASI
+   1) Renkler  2) Genel  3) Navbar  4) Butonlar  5) Hero  6) Bölümler ve Kartlar
+   7) Filtre  8) SSS  9) Form  10) Modal  11) Footer  12) Animasyonlar  13) Responsive
+   ========================================================================== */
+
+/* ---------- 1. RENKLER (koyu tema varsayılan, html.acik açık tema) ---------- */
+:root {
+    --bg: #090B12;
+    --kart: #171B2B;
+    --ana: #8257F5;
+    --vurgu: #00D4FF;
+    --yazi: #F5F5FA;
+    --soluk: #9AA0B8;
+    --cizgi: #2A3050;
+    --nav-bg: rgba(14, 17, 29, 0.78);
+    --parilti: 0.18;
+    --gradyan: linear-gradient(135deg, #8257F5, #00D4FF);
+    --gradyan-btn: linear-gradient(135deg, #8257F5, #2563EB);   /* beyaz yazılı butonlar */
+    --gradyan-yazi: linear-gradient(135deg, #8257F5, #00D4FF);  /* gradyan renkli yazılar */
+    --vurgu-yazi: #00D4FF;      /* neon mavi yazılar (açık temada koyulaşır) */
+    --durum: #22C55E;
+    --golge: rgba(0, 0, 0, 0.35);
+    --alt-bg: #05060B;          /* footer renkleri */
+    --alt-yazi: #9AA0B8;
+    --alt-baslik: #FFFFFF;
+    --alt-cizgi: #1B1F33;
+    color-scheme: dark;         /* form elemanları ve kaydırma çubuğu da koyu olur */
+}
+html.acik {
+    --bg: #F3F4FA;
+    --kart: #FFFFFF;
+    --yazi: #12141F;
+    --soluk: #5B627A;
+    --cizgi: #DADDEB;
+    --nav-bg: rgba(255, 255, 255, 0.82);
+    --parilti: 0.08;
+    --gradyan-yazi: linear-gradient(135deg, #8257F5, #0B6179);
+    --vurgu-yazi: #0B6179;
+    --durum: #15803D;
+    --golge: rgba(40, 50, 90, 0.18);
+    --alt-bg: #E6E8F5;
+    --alt-yazi: #4A5068;
+    --alt-baslik: #12141F;
+    --alt-cizgi: #CBD0E6;
+    color-scheme: light;
+}
+
+/* ---------- 2. GENEL ---------- */
+* { margin: 0; padding: 0; box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+    font-family: 'Inter', sans-serif;
+    background: var(--bg);
+    color: var(--yazi);
+    line-height: 1.6;
+    overflow-x: hidden;
+    transition: background 0.35s, color 0.35s;
+}
+/* Sayfa arkasında sabit, hafif mor-mavi ışıma */
+body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
+    background:
+        radial-gradient(circle at 10% 0%, rgba(130, 87, 245, var(--parilti)), transparent 45%),
+        radial-gradient(circle at 90% 100%, rgba(0, 212, 255, var(--parilti)), transparent 45%);
+}
+body.kilitli { overflow: hidden; }
+a { color: inherit; text-decoration: none; }
+ul { list-style: none; }
+img { max-width: 100%; }
+:focus-visible { outline: 2px solid var(--vurgu); outline-offset: 3px; }
+.konteyner { max-width: 1100px; margin: 0 auto; padding: 0 24px; }
+.soluk { color: var(--soluk); font-size: 14px; }
+
+/* ---------- 3. NAVBAR ---------- */
+.ust {
+    position: sticky;
+    top: 0;
+    z-index: 50;
+    background: var(--nav-bg);
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+    border-bottom: 1px solid var(--cizgi);
+    transition: box-shadow 0.3s, background 0.35s;
+}
+.ust.kaydi { box-shadow: 0 8px 30px var(--golge); }
+.ust .konteyner { display: flex; justify-content: space-between; align-items: center; height: 72px; }
+.logo { display: flex; align-items: center; gap: 10px; font-weight: 800; font-size: 22px; letter-spacing: 3px; }
+.logo img { height: 36px; border-radius: 10px; box-shadow: 0 0 18px rgba(130, 87, 245, 0.6); transition: transform 0.3s; }
+.logo:hover img { transform: rotate(-8deg) scale(1.08); }
+nav ul { display: flex; gap: 26px; }
+nav a { position: relative; display: inline-block; color: var(--soluk); font-weight: 500; font-size: 15px; padding: 6px 0; transition: color 0.25s; }
+nav a::after { content: ""; position: absolute; left: 0; bottom: 0; width: 0; height: 2px; background: var(--gradyan); border-radius: 2px; transition: width 0.3s; }
+nav a:hover, nav a.aktif { color: var(--yazi); }
+nav a:hover::after, nav a.aktif::after { width: 100%; }
+.sag { display: flex; gap: 10px; align-items: center; }
+
+/* Tema butonu: koyu modda güneş, açık modda ay görünür */
+.tema-btn { display: grid; place-items: center; width: 44px; height: 40px; padding: 0; }
+.tema-btn svg { grid-area: 1 / 1; transition: transform 0.4s, opacity 0.3s; }
+.tema-btn .ikon-ay { display: none; }
+html.acik .tema-btn .ikon-gunes { display: none; }
+html.acik .tema-btn .ikon-ay { display: block; }
+.tema-btn:hover svg { transform: rotate(25deg) scale(1.1); }
+
+/* Hamburger: 3 çizgi, açılınca X olur */
+.menu-btn { display: none; flex-direction: column; justify-content: center; gap: 5px; width: 44px; height: 40px; padding: 0 11px; background: transparent; border: 1px solid var(--cizgi); border-radius: 10px; cursor: pointer; }
+.menu-btn span { display: block; height: 2px; background: var(--yazi); border-radius: 2px; transition: transform 0.3s, opacity 0.3s; }
+.menu-btn.acik span:nth-child(1) { transform: translateY(7px) rotate(45deg); }
+.menu-btn.acik span:nth-child(2) { opacity: 0; }
+.menu-btn.acik span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
+
+/* ---------- 4. BUTONLAR ---------- */
+.btn {
+    display: inline-block;
+    background: var(--gradyan-btn);
+    background-size: 160% 100%;
+    color: #fff;
+    font-family: inherit;
+    font-size: 15px;
+    font-weight: 600;
+    border: none;
+    border-radius: 12px;
+    padding: 11px 24px;
+    cursor: pointer;
+    box-shadow: 0 6px 20px rgba(130, 87, 245, 0.35);
+    transition: transform 0.25s, box-shadow 0.25s, background-position 0.4s;
+}
+.btn:hover { background-position: 100% 0; transform: translateY(-3px); box-shadow: 0 10px 28px rgba(0, 212, 255, 0.4); }
+.btn:active { transform: translateY(0); }
+.btn-cizgili { background: transparent; color: var(--yazi); box-shadow: none; border: 1px solid var(--cizgi); padding: 10px 16px; }
+.btn-cizgili:hover { background: transparent; border-color: var(--vurgu); box-shadow: 0 0 18px rgba(0, 212, 255, 0.3); }
+
+/* ---------- 5. HERO ---------- */
+.hero { position: relative; overflow: hidden; padding: 130px 0 120px; text-align: center; }
+.hero::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background-image: linear-gradient(var(--cizgi) 1px, transparent 1px), linear-gradient(90deg, var(--cizgi) 1px, transparent 1px);
+    background-size: 52px 52px;
+    opacity: 0.45;
+    -webkit-mask-image: radial-gradient(ellipse at center, #000 25%, transparent 72%);
+    mask-image: radial-gradient(ellipse at center, #000 25%, transparent 72%);
+}
+.hero .konteyner { position: relative; z-index: 1; }
+.orb { position: absolute; border-radius: 50%; filter: blur(80px); opacity: 0.55; pointer-events: none; }
+.orb-1 { width: 380px; height: 380px; background: #8257F5; top: -120px; left: -80px; animation: yuz 9s ease-in-out infinite; }
+.orb-2 { width: 320px; height: 320px; background: #00D4FF; bottom: -140px; right: -60px; animation: yuz 11s ease-in-out infinite reverse; }
+.hero-rozet { display: inline-block; font-size: 13px; font-weight: 600; letter-spacing: 1px; color: var(--vurgu-yazi); border: 1px solid rgba(0, 212, 255, 0.4); background: rgba(0, 212, 255, 0.08); border-radius: 30px; padding: 6px 18px; margin-bottom: 22px; }
+.hero h1 { font-size: 58px; line-height: 1.1; font-weight: 800; letter-spacing: -1px; margin-bottom: 20px; }
+.hero h1 span { background: var(--gradyan-yazi); -webkit-background-clip: text; background-clip: text; color: transparent; }
+.hero p { color: var(--soluk); font-size: 18px; max-width: 600px; margin: 0 auto 34px; }
+.hero .btn { margin: 0 6px 10px; }
+
+/* ---------- 6. BÖLÜMLER VE KARTLAR ---------- */
+.bolum { padding: 70px 0; }
+.baslik { margin-bottom: 34px; }
+.baslik h2 { font-size: 32px; font-weight: 800; letter-spacing: -0.5px; }
+.baslik h2::after { content: ""; display: block; width: 56px; height: 4px; margin-top: 10px; border-radius: 4px; background: var(--gradyan); }
+.baslik p { color: var(--soluk); margin-top: 8px; }
+.grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }
+.grid-4 { grid-template-columns: repeat(4, 1fr); }
+
+.kart {
+    position: relative;
+    overflow: hidden;
+    background: var(--kart);
+    border: 1px solid var(--cizgi);
+    border-radius: 18px;
+    padding: 22px;
+    transition: transform 0.3s, box-shadow 0.3s, border-color 0.3s;
+}
+.kart::before { content: ""; position: absolute; top: 0; left: 0; right: 0; height: 3px; background: var(--gradyan); transform: scaleX(0); transform-origin: left; transition: transform 0.4s; }
+.kart:hover { transform: translateY(-8px); border-color: var(--ana); box-shadow: 0 18px 40px rgba(130, 87, 245, 0.28); }
+.kart:hover::before { transform: scaleX(1); }
+.kart h3 { font-size: 18px; margin-bottom: 6px; }
+.kart p { color: var(--soluk); font-size: 14px; margin-bottom: 14px; }
+.kart .btn { padding: 7px 18px; font-size: 14px; }
+
+.kapak { position: relative; overflow: hidden; height: 140px; display: grid; place-items: center; font-size: 56px; border-radius: 14px; margin-bottom: 16px; background: linear-gradient(135deg, var(--k), rgba(0, 212, 255, 0.28)); }
+.kapak::after { content: ""; position: absolute; top: 0; left: -80%; width: 50%; height: 100%; background: linear-gradient(100deg, transparent, rgba(255, 255, 255, 0.28), transparent); transform: skewX(-20deg); }
+.kart:hover .kapak::after { left: 130%; transition: left 0.7s; }
+.kapak { transition: font-size 0.3s; }
+.kart:hover .kapak { font-size: 62px; }
+
+.etiket { display: inline-block; background: rgba(130, 87, 245, 0.18); color: var(--vurgu-yazi); font-size: 12px; font-weight: 600; border-radius: 20px; padding: 3px 12px; margin-bottom: 8px; }
+.durum { display: inline-block; font-size: 12px; font-weight: 700; color: var(--durum); margin-bottom: 6px; }
+.durum.bitti { color: var(--soluk); }
+.istatistik { text-align: center; color: var(--soluk); font-weight: 500; }
+.istatistik strong { display: block; font-size: 44px; font-weight: 800; background: var(--gradyan-yazi); -webkit-background-clip: text; background-clip: text; color: transparent; }
+
+/* ---------- 7. FİLTRE BUTONLARI ---------- */
+.filtre { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 30px; }
+.filtre-btn { background: transparent; color: var(--yazi); font-family: inherit; font-size: 14px; font-weight: 500; border: 1px solid var(--cizgi); border-radius: 30px; padding: 8px 22px; cursor: pointer; transition: all 0.25s; }
+.filtre-btn:hover { border-color: var(--vurgu); color: var(--vurgu-yazi); }
+.filtre-btn.aktif { background: var(--gradyan-btn); border-color: transparent; color: #fff; box-shadow: 0 6px 18px rgba(130, 87, 245, 0.35); }
+
+/* ---------- 8. SSS (akordeon) ---------- */
+.sss-oge { background: var(--kart); border: 1px solid var(--cizgi); border-radius: 14px; margin-bottom: 12px; overflow: hidden; transition: border-color 0.3s; }
+.sss-oge.acik { border-color: var(--ana); }
+.sss-soru { position: relative; width: 100%; text-align: left; background: none; border: none; color: var(--yazi); font-family: inherit; font-size: 16px; font-weight: 600; padding: 18px 54px 18px 20px; cursor: pointer; }
+.sss-soru::after { content: "+"; position: absolute; right: 20px; top: 50%; transform: translateY(-50%); font-size: 24px; font-weight: 400; color: var(--vurgu-yazi); transition: transform 0.3s; }
+.sss-oge.acik .sss-soru::after { transform: translateY(-50%) rotate(45deg); }
+.sss-cevap { max-height: 0; overflow: hidden; padding: 0 20px; color: var(--soluk); transition: max-height 0.35s ease, padding 0.35s ease; }
+.sss-oge.acik .sss-cevap { padding-bottom: 18px; }
+
+/* ---------- 9. FORM ---------- */
+.form, .onay { max-width: 620px; background: var(--kart); border: 1px solid var(--cizgi); border-radius: 18px; padding: 34px; box-shadow: 0 16px 40px rgba(0, 0, 0, 0.18); }
+.form-satir { margin-bottom: 18px; }
+.form-satir label { display: block; font-weight: 600; font-size: 14px; margin-bottom: 6px; }
+.form-satir input, .form-satir textarea { width: 100%; background: var(--bg); color: var(--yazi); font-family: inherit; font-size: 15px; border: 1px solid var(--cizgi); border-radius: 12px; padding: 12px 14px; transition: border-color 0.25s, box-shadow 0.25s; }
+.form-satir textarea { resize: vertical; }
+.form-satir input:focus, .form-satir textarea:focus { outline: none; border-color: var(--vurgu); box-shadow: 0 0 0 4px rgba(0, 212, 255, 0.15); }
+.form-satir .hatali { border-color: #F31260; box-shadow: 0 0 0 4px rgba(243, 18, 96, 0.12); animation: titre 0.35s; }
+.hata { display: block; color: #F31260; font-size: 13px; margin-top: 4px; min-height: 0; }
+#sayac { float: right; transition: color 0.25s; }
+#sayac.dolu { color: #F5A524; font-weight: 600; }
+.onay li { padding: 10px 0; border-bottom: 1px solid var(--cizgi); }
+
+/* ---------- 10. MODAL ---------- */
+.modal { position: fixed; inset: 0; z-index: 100; display: flex; align-items: center; justify-content: center; padding: 20px; background: rgba(5, 6, 11, 0.75); backdrop-filter: blur(6px); opacity: 0; visibility: hidden; transition: opacity 0.3s, visibility 0.3s; }
+.modal.acik { opacity: 1; visibility: visible; }
+.modal-kutu { position: relative; background: var(--kart); border: 1px solid var(--ana); border-radius: 20px; padding: 34px; max-width: 520px; width: 100%; box-shadow: 0 0 60px rgba(130, 87, 245, 0.35); transform: translateY(30px) scale(0.95); transition: transform 0.35s cubic-bezier(0.2, 0.9, 0.3, 1.2); }
+.modal.acik .modal-kutu { transform: none; }
+.modal-kutu h3 { font-size: 22px; margin-bottom: 12px; padding-right: 36px; }
+.modal-kutu p { color: var(--soluk); }
+.modal-x { position: absolute; top: 14px; right: 14px; width: 36px; height: 36px; background: transparent; border: 1px solid var(--cizgi); border-radius: 50%; color: var(--yazi); font-size: 16px; cursor: pointer; transition: all 0.25s; }
+.modal-x:hover { border-color: var(--vurgu); color: var(--vurgu-yazi); transform: rotate(90deg); }
+
+/* ---------- 11. FOOTER ---------- */
+.alt { position: relative; background: var(--alt-bg); color: var(--alt-yazi); padding: 56px 0 24px; font-size: 14px; margin-top: 40px; transition: background 0.35s, color 0.35s; }
+.alt::before { content: ""; position: absolute; top: 0; left: 0; right: 0; height: 2px; background: var(--gradyan); }
+.alt-grid { display: grid; grid-template-columns: 2fr 1fr 1fr; gap: 40px; margin-bottom: 30px; }
+.alt h3, .alt h4 { color: var(--alt-baslik); margin-bottom: 12px; }
+.alt li { margin-bottom: 8px; }
+.alt a { transition: color 0.2s; }
+.alt a:hover { color: var(--vurgu-yazi); }
+.alt address { font-style: normal; }
+.telif { display: block; text-align: center; border-top: 1px solid var(--alt-cizgi); padding-top: 20px; }
+
+/* ---------- 12. ANİMASYONLAR ---------- */
+@keyframes yuksel { from { opacity: 0; transform: translateY(28px); } to { opacity: 1; transform: none; } }
+@keyframes yuz { 0%, 100% { transform: translate(0, 0); } 50% { transform: translate(40px, 30px); } }
+@keyframes titre { 0%, 100% { transform: translateX(0); } 25% { transform: translateX(-5px); } 75% { transform: translateX(5px); } }
+/* JS, kartlara "reveal" ekler; ekrana girince "gorundu" ekler */
+.reveal { opacity: 0; }
+.reveal.gorundu { opacity: 1; animation: yuksel 0.65s ease backwards; animation-delay: var(--d, 0ms); }
+.belir { animation: yuksel 0.45s ease backwards; }
+@media (prefers-reduced-motion: reduce) {
+    * { animation: none !important; transition-duration: 0.01ms !important; scroll-behavior: auto !important; }
+    .reveal { opacity: 1; }
+}
+
+/* ---------- 13. RESPONSIVE (her zaman en altta) ---------- */
+@media (max-width: 992px) {
+    .grid, .grid-4 { grid-template-columns: repeat(2, 1fr); }
+    .hero h1 { font-size: 46px; }
+}
+@media (max-width: 768px) {
+    .menu-btn { display: flex; }
+    nav { position: absolute; top: 72px; left: 0; right: 0; background: var(--kart); border-bottom: 1px solid var(--cizgi); box-shadow: 0 20px 30px var(--golge); opacity: 0; visibility: hidden; transform: translateY(-12px); transition: opacity 0.3s, transform 0.3s, visibility 0.3s; }
+    nav.acik { opacity: 1; visibility: visible; transform: none; }
+    nav ul { flex-direction: column; gap: 0; padding: 8px 0; }
+    nav li a { display: block; padding: 14px 24px; }
+    nav a::after { display: none; }
+    nav a.aktif { color: var(--vurgu-yazi); }
+    .alt-grid { grid-template-columns: 1fr; gap: 28px; }
+    .hero { padding: 80px 0 70px; }
+    .hero h1 { font-size: 34px; }
+    .hero p { font-size: 16px; }
+    .bolum { padding: 46px 0; }
+    .baslik h2 { font-size: 26px; }
+    .form, .onay { padding: 22px; }
+}
+@media (max-width: 560px) {
+    .grid, .grid-4 { grid-template-columns: 1fr; }
+    .konteyner { padding: 0 18px; }
+    .modal-kutu { padding: 26px 20px; }
+}
