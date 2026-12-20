@@ -18,8 +18,15 @@ HTML5, CSS3 (Flexbox, Grid, Media Queries), JavaScript (DOM), PHP, Git/GitHub
 XAMPP kur, klasörü `C:\xampp\htdocs\NEXORA` içine koy, Apache'yi başlat, `http://localhost/NEXORA` adresini aç.
 
 ## Ekran Görüntüleri
-(Buraya masaüstü ve mobil ekran görüntülerini ekle.)
+
+### Masaüstü Görünümü
+![NEXORA Masaüstü](images/masaustu.png)
+
+### Mobil Görünümü
+![NEXORA Mobil](images/mobil.png)
 
 ## Bağlantılar
-- Figma: (kendi linkini ekle)
-- Canlı site: (hosting linkini ekle)
+
+- **Figma Tasarımı:** [NEXORA Masaüstü ve Mobil Tasarım](https://www.figma.com/design/dx936ut8vUr2QAwU3mCUza/Untitled?node-id=1-7&t=YUbBoP0RRcrSS7WG-1)
+- **GitHub Deposu:** https://github.com/VodaswK/NEXORA
+- **Canlı Site:** Yayın aşamasında.
