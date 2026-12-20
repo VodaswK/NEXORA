@@ -29,4 +29,4 @@ XAMPP kur, klasörü `C:\xampp\htdocs\NEXORA` içine koy, Apache'yi başlat, `ht
 
 - **Figma Tasarımı:** [NEXORA Masaüstü ve Mobil Tasarım](https://www.figma.com/design/dx936ut8vUr2QAwU3mCUza/Untitled?node-id=1-7&t=YUbBoP0RRcrSS7WG-1)
 - **GitHub Deposu:** https://github.com/VodaswK/NEXORA
-- **Canlı Site:** Yayın aşamasında.
+- **Canlı Site:** https://nexoraesports.infinityfreeapp.com
